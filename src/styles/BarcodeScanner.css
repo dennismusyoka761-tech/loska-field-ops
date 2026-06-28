@@ -1,0 +1,77 @@
+.barcode-scanner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scanner-container {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background-color: #000;
+}
+
+.scanner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.scanner-frame {
+  width: 70%;
+  height: 70%;
+  border: 2px solid #00ff00;
+  border-radius: 8px;
+  position: relative;
+}
+
+.scanner-frame::before,
+.scanner-frame::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #00ff00;
+}
+
+.scanner-frame::before {
+  top: -5px;
+  left: -5px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.scanner-frame::after {
+  top: -5px;
+  right: -5px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.scanned-result {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--light-bg);
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.scanned-result p {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+}
+
+.scanned-result strong {
+  color: var(--success-color);
+  font-family: monospace;
+}
